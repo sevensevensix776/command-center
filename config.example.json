@@ -1,0 +1,24 @@
+{
+  "source": "http://127.0.0.1:8770/command-center",
+  "refreshSeconds": 30,
+  "machines": [
+    { "id": "mini", "label": "Mini" },
+    { "id": "laptop", "label": "Laptop" }
+  ],
+  "thisMachine": "mini",
+  "thresholds": {
+    "ram": { "warn": 70, "bad": 90 },
+    "cpu": { "warn": 70, "bad": 90 },
+    "usage": { "warn": 70, "bad": 90 },
+    "ssd": { "warn": 85, "bad": 95 },
+    "swap": { "warn": 4, "bad": 8 },
+    "temp": { "warn": 80, "bad": 90 }
+  },
+  "sessionOpenCommand": ["open", "-a", "Terminal", "{cwd}"],
+  "pinOpenCommand": ["open", "-a", "Terminal", "{cwd}"],
+  "tabs": ["overview", "mini", "laptop", "sessions"],
+  "modelsMachine": "mini",
+  "agentKey": "agent",
+  "terminalKey": "terminal",
+  "labels": { "agent": "Agent", "parity": "Parity", "noTerminal": "no terminal" }
+}

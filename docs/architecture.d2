@@ -1,0 +1,20 @@
+direction: down
+src: Snapshot source (yours) { class: zone
+  a: Snapshot server or file:// file { class: dim }
+}
+cfg: config.json { class: dim }
+app: Command Center app { class: zone
+  poll: { shape: rectangle; class: accent; label: |md **Poller**<br/>GET every refreshSeconds | }
+  title: Menu bar title { class: accent }
+  pop: Popover tabs { class: accent }
+  poll -> title { class: accent }
+  poll -> pop { class: accent }
+}
+loc: This Mac { class: zone
+  sens: Sensors { class: dim }
+  db: telemetry.db { class: dim }
+  sens -> db
+}
+src.a -> app.poll { class: accent }
+cfg -> app.poll { class: dash }
+loc.sens -> app.title { class: dash }

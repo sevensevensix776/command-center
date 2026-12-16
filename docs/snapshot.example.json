@@ -1,0 +1,104 @@
+{
+  "asOf": 1800000000000,
+  "claude": {
+    "fiveHour": { "pct": 34, "resetsAt": 1800009000000 },
+    "weekly": { "pct": 58, "resetsAt": 1800259200000 },
+    "codex": {
+      "fiveHour": { "pct": 12, "resetsAt": 1800012600000 },
+      "weekly": { "pct": 21, "resetsAt": 1800345600000 }
+    },
+    "asOf": 1799999900000,
+    "history": [
+      { "t": 1799481600000, "pct": 2 },
+      { "t": 1799524800000, "pct": 9 },
+      { "t": 1799568000000, "pct": 15 },
+      { "t": 1799611200000, "pct": 19 },
+      { "t": 1799654400000, "pct": 27 },
+      { "t": 1799697600000, "pct": 33 },
+      { "t": 1799740800000, "pct": 38 },
+      { "t": 1799784000000, "pct": 41 },
+      { "t": 1799827200000, "pct": 47 },
+      { "t": 1799870400000, "pct": 51 },
+      { "t": 1799913600000, "pct": 55 },
+      { "t": 1799956800000, "pct": 57 },
+      { "t": 1800000000000, "pct": 58 }
+    ]
+  },
+  "machines": [
+    {
+      "name": "mini",
+      "cpuPct": 18, "memUsedPct": 62, "memFreePct": 38, "swapGB": 1.2,
+      "diskUsedPct": 38, "diskFreeGB": 310, "uptimeS": 1209600,
+      "load": [1.2, 1.5, 1.4],
+      "top": [
+        { "name": "Xcode", "rssGB": 6.2, "cpuPct": 4 },
+        { "name": "Browser (3 processes)", "rssGB": 3.8, "cpuPct": 6 },
+        { "name": "Editor", "rssGB": 1.9, "cpuPct": 1 }
+      ],
+      "topCpu": [
+        { "name": "Browser (3 processes)", "rssGB": 3.8, "cpuPct": 6 },
+        { "name": "Xcode", "rssGB": 6.2, "cpuPct": 4 },
+        { "name": "Editor", "rssGB": 1.9, "cpuPct": 1 }
+      ],
+      "asOf": 1799999700000, "reachable": true
+    },
+    {
+      "name": "laptop",
+      "cpuPct": 9, "memUsedPct": 74, "memFreePct": 26, "swapGB": 4.6,
+      "diskUsedPct": 61, "diskFreeGB": 190, "uptimeS": 345600,
+      "load": [0.8, 0.9, 1.1],
+      "top": [
+        { "name": "Browser (9 processes)", "rssGB": 5.4, "cpuPct": 7 },
+        { "name": "Chat", "rssGB": 1.1, "cpuPct": 1 }
+      ],
+      "topCpu": [
+        { "name": "Browser (9 processes)", "rssGB": 5.4, "cpuPct": 7 },
+        { "name": "Chat", "rssGB": 1.1, "cpuPct": 1 }
+      ],
+      "asOf": 1799999700000, "reachable": true
+    },
+    {
+      "name": "server",
+      "cpuPct": 3, "memUsedPct": 41, "memFreePct": 59, "swapGB": 0,
+      "diskUsedPct": 52, "diskFreeGB": 460, "uptimeS": 5184000,
+      "load": [0.1, 0.2, 0.2],
+      "top": [ { "name": "database", "rssGB": 2.4, "cpuPct": 2 } ],
+      "topCpu": [ { "name": "database", "rssGB": 2.4, "cpuPct": 2 } ],
+      "asOf": 1799999700000, "reachable": true
+    }
+  ],
+  "sessions": [
+    { "name": "api-refactor", "machine": "mini", "alive": true, "idleMin": 2, "terminal": "tab-1", "cwd": "/home/example/projects/api", "pin": false, "status": "busy" },
+    { "name": "docs", "machine": "mini", "alive": true, "idleMin": 14, "terminal": "tab-2", "cwd": "/home/example/projects/site", "pin": false },
+    { "name": "release-notes", "machine": "mini", "alive": true, "idleMin": 95, "terminal": "", "cwd": "/home/example/projects/api", "pin": true }
+  ],
+  "parity": { "ok": true, "detail": "3 of 3 sessions run in a terminal tab" },
+  "agent": {
+    "promptsToday": 12,
+    "lastActiveMs": 1799998200000,
+    "rateLimited": false,
+    "asOf": 1799999900000,
+    "quota": [ { "group": "Gemini", "window": "weekly", "remainingPct": 64, "resetsAt": 1800172800000 } ]
+  },
+  "deploys": {
+    "asOf": 1799999900000,
+    "items": [
+      { "service": "web", "sha": "a1b2c3d", "startedMs": 1799999400000, "endedMs": 1799999640000, "state": "success" },
+      { "service": "api", "sha": "9f8e7d6", "startedMs": 1799999850000, "state": "running" }
+    ]
+  },
+  "models": {
+    "machine": "mini",
+    "asOf": 1799999900000,
+    "totalGB": 14.1,
+    "ramGB": 64,
+    "items": [
+      { "name": "llama3.1:8b", "sizeGB": 6.1, "contextLength": 8192, "expiresInS": 280, "idleS": 20, "idleKnown": true },
+      { "name": "qwen2.5-coder:14b", "sizeGB": 8.0, "contextLength": 32768, "expiresInS": 120, "idleS": 180, "idleKnown": true }
+    ]
+  },
+  "nameRules": [
+    { "match": "=node", "name": "Node" },
+    { "match": "xcode", "name": "Xcode" }
+  ]
+}

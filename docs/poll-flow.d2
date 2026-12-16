@@ -1,0 +1,21 @@
+direction: down
+src: Snapshot source { class: zone
+  a: "JSON over http(s) or file://" { class: accent }
+}
+app: Command Center app { class: zone
+  poll: "Poller: one GET every refreshSeconds" { class: accent }
+  keep: "Last good snapshot kept; a failed poll greys it" { class: dim }
+  title: Menu bar title { class: accent }
+  pop: Popover tabs { class: accent }
+  poll -> keep { class: dim }
+  poll -> title { class: accent }
+  poll -> pop { class: accent }
+}
+loc: This Mac { class: zone
+  sens: "CPU, RAM, swap, disk, temperature, fan" { class: dim }
+  db: "telemetry.db: one row a minute" { class: dim }
+  sens -> db { class: dash }
+}
+src.a -> app.poll: snapshot { class: accent }
+loc.sens -> app { class: dash }
+
