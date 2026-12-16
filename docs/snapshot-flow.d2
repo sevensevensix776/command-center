@@ -7,7 +7,7 @@ one: The Mac that runs snapshot { class: zone
 others: Your other Macs { class: zone
   a: "One read-only batch per Mac" { class: dim }
 }
-apps: Menu bar app on each Mac { class: zone
+apps: Menu bar app on each Mac { class: zone; label.near: bottom-center
   p: "Polls source every refreshSeconds" { class: accent }
 }
 one.run -> others.a: "ssh, key login" { class: dash }
