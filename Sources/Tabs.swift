@@ -276,6 +276,7 @@ struct MacTab: View {
                 }
                 details(load: m.load ?? [], uptime: m.uptimeS.map { Double($0) }, ram: m.usedPct, swap: m.swapGB,
                         ssd: m.diskUsedPct, ssdFree: m.diskFreeGB, net: false)
+                if let t = m.tempC { Row(level: levelForTemp(t), label: "CPU temperature", value: String(format: "%.0f °F", fahrenheit(t))) }
                 if showsModels { ModelsBlock(m: store.snapshot?.models) }
                 procList("Top by RAM", rowsFrom(m.top))
                 procList("Top by CPU", rowsFrom(m.topCpu))
