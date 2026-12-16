@@ -2,7 +2,7 @@
 # Build Command Center and install it as the LaunchAgent io.github.commandcenter (runs now and at login).
 # Re-run to rebuild. `./install.sh uninstall` removes it.
 # Data source and everything else: ~/.config/command-center/config.json (see config.example.json); CC_HOST=host:port
-# in the environment still overrides the source.
+# in the environment still overrides the source. CC_CONFIG_FROM=<file> copies your own config into place.
 # Another bundle location: CC_APP="$HOME/Applications/Command Center.app" ./install.sh. CC_ME=<machine id> names this
 # Mac when its hostname does not contain a machine id from the config.
 # Moving from an older install under another label: CC_LEGACY_LABEL=<old label> ./install.sh unloads that agent
@@ -35,6 +35,13 @@ if [ -n "$LEGACY" ] && [ "$LEGACY" != "$LABEL" ]; then
 fi
 
 CC_APP="$APP" "$REPO/build.sh"
+# CC_CONFIG_FROM=<file>: install your own tracked config as this Mac's one config file, so the data source lives
+# in a file you keep under version control, not in a defaults key or a rebuilt binary.
+if [ -n "${CC_CONFIG_FROM:-}" ]; then
+  mkdir -p "$HOME/.config/command-center"
+  install -m 644 "$CC_CONFIG_FROM" "$HOME/.config/command-center/config.json"
+  echo "Config: $CC_CONFIG_FROM -> ~/.config/command-center/config.json"
+fi
 mkdir -p "$HOME/Library/LaunchAgents"
 ENVBLOCK=""
 if [ -n "${CC_ME:-}" ]; then
