@@ -1,0 +1,35 @@
+@@uptime
+10:15  up 13 days, 14:30, 2 users, load averages: 1.20 1.50 1.40
+@@top
+CPU usage: 30.00% user, 10.00% sys, 60.00% idle 
+PhysMem: 12G used (3G wired, 2G compressor), 400M unused.
+CPU usage: 12.00% user, 6.00% sys, 82.00% idle 
+PhysMem: 12G used (3G wired, 2G compressor), 380M unused.
+@@vm_stat
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                               20000.
+Pages active:                            300000.
+Pages inactive:                          200000.
+Pages speculative:                        10000.
+Pages throttled:                              0.
+Pages purgeable:                          40000.
+Pages wired down:                        150000.
+Pages occupied by compressor:            100000.
+File-backed pages:                       120000.
+@@memory_pressure
+System-wide memory free percentage: 38%
+@@swap
+vm.swapusage: total = 4096.00M  used = 1228.80M  free = 2867.20M  (encrypted)
+hw.memsize: 34359738368
+@@df
+Filesystem     1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk3s1s1   500000000   9000000 325000000     3%  400000 3250000000    0%   /
+@@ps
+6500000   4.0 /Applications/Xcode.app/Contents/MacOS/Xcode
+2000000   2.0 /Applications/Browser.app/Contents/MacOS/Browser
+1000000   3.0 /Applications/Browser.app/Contents/Frameworks/Browser Helper (Renderer)
+1000000   1.0 /Applications/Browser.app/Contents/Frameworks/Browser Helper (Renderer)
+ 800000   0.5 /usr/local/bin/node
+ 400000   1.5 node /home/example/server.js
+  50000   0.0 /sbin/launchd
+@@end

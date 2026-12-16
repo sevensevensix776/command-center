@@ -1,0 +1,14 @@
+direction: down
+one: The Mac that runs snapshot { class: zone
+  run: "tools/snapshot samples every refreshSeconds" { class: accent }
+  serve: "Serves GET /command-center" { class: accent }
+  run -> serve: "newest snapshot" { class: accent }
+}
+others: Your other Macs { class: zone
+  a: "One read-only batch per Mac" { class: dim }
+}
+apps: Menu bar app on each Mac { class: zone
+  p: "Polls source every refreshSeconds" { class: accent }
+}
+one.run -> others.a: "ssh, key login" { class: dash }
+one.serve -> apps.p: "JSON" { class: accent }

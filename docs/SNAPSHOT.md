@@ -14,6 +14,8 @@ service is a known implementation; this document is the contract, not that servi
 A complete example with neutral data: [`snapshot.example.json`](snapshot.example.json). `Tests/run.sh` decodes it.
 To try the app against it with live-looking times: `go run ./tools/demo`, then launch the app with the default config.
 
+`tools/snapshot` is the reference implementation: it produces `machines` (read-only batch, here or over ssh) and `claude.codex`, plus a merged `claude` fragment. Its output is pinned in `tools/snapshot/testdata/snapshot.golden.json`, which `Tests/run.sh` decodes with the app's own decoder. See the README section "See your other Macs".
+
 ## Top level
 
 | Field | Type | Meaning |

@@ -1,0 +1,13 @@
+{
+  "listen": "127.0.0.1:8777",
+  "refreshSeconds": 30,
+  "timeoutSeconds": 25,
+  "token": "",
+  "machines": [
+    { "id": "mini", "label": "Mini", "ssh": "" },
+    { "id": "laptop", "label": "Laptop", "ssh": "laptop" },
+    { "id": "server", "label": "Server", "ssh": "server" }
+  ],
+  "usageFile": "",
+  "codexDir": ""
+}

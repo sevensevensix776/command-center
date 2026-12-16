@@ -48,6 +48,18 @@ do {
     check(s.deploys?.items.count == 2 && s.models?.machine == "mini" && s.parity?.ok == true, "example: deploys, models, parity")
 } catch { check(false, "example snapshot decodes: \(error)") }
 
+// The output of tools/snapshot (pinned by its Go test) decodes with the app's decoder: the reference implementation
+// and the app agree on the contract. An unreachable machine keeps its error and has no numbers.
+let producedData = FileManager.default.contents(atPath: "tools/snapshot/testdata/snapshot.golden.json") ?? Data()
+do {
+    let s = try JSONDecoder().decode(Snapshot.self, from: producedData)
+    check(s.machines.map { $0.name } == ["this", "down"], "tools/snapshot: machines in config order")
+    let up = s.machines[0], down = s.machines[1]
+    check(up.reachable && up.cpuPct == 18 && up.memUsedPct == 28.6 && up.load?.count == 3 && up.top?.first?.name == "Xcode" && up.diskFreeGB != nil && up.uptimeS != nil, "tools/snapshot: a reachable machine decodes with its numbers")
+    check(!down.reachable && down.error != nil && down.cpuPct == nil && down.top == nil, "tools/snapshot: an unreachable machine has an error and no numbers")
+    check(s.claude.weekly?.pct == 58 && s.claude.asOf != nil, "tools/snapshot: the usage fragment lands in claude")
+} catch { check(false, "tools/snapshot output decodes: \(error)") }
+
 // An empty snapshot is valid: absent sections stay nil (the UI hides them), they are not errors.
 do {
     let s = try JSONDecoder().decode(Snapshot.self, from: Data("{}".utf8))

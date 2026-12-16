@@ -1,0 +1,93 @@
+{
+  "asOf": 1800000000000,
+  "claude": {
+    "asOf": 1799999900000,
+    "fiveHour": {
+      "pct": 34,
+      "resetsAt": 1800009000000
+    },
+    "weekly": {
+      "pct": 58,
+      "resetsAt": 1800259200000
+    }
+  },
+  "machines": [
+    {
+      "name": "this",
+      "reachable": true,
+      "asOf": 1800000000000,
+      "cpuPct": 18,
+      "memUsedPct": 28.6,
+      "memFreePct": 38,
+      "swapGB": 1.2,
+      "diskUsedPct": 35,
+      "diskFreeGB": 309.9,
+      "uptimeS": 1175400,
+      "load": [
+        1.2,
+        1.5,
+        1.4
+      ],
+      "top": [
+        {
+          "name": "Xcode",
+          "rssGB": 6.2,
+          "cpuPct": 4
+        },
+        {
+          "name": "Browser",
+          "rssGB": 1.91,
+          "cpuPct": 2
+        },
+        {
+          "name": "Browser Helper (Renderer)",
+          "rssGB": 1.91,
+          "cpuPct": 4
+        },
+        {
+          "name": "node",
+          "rssGB": 1.14,
+          "cpuPct": 2
+        },
+        {
+          "name": "launchd",
+          "rssGB": 0.05,
+          "cpuPct": 0
+        }
+      ],
+      "topCpu": [
+        {
+          "name": "Browser Helper (Renderer)",
+          "rssGB": 1.91,
+          "cpuPct": 4
+        },
+        {
+          "name": "Xcode",
+          "rssGB": 6.2,
+          "cpuPct": 4
+        },
+        {
+          "name": "Browser",
+          "rssGB": 1.91,
+          "cpuPct": 2
+        },
+        {
+          "name": "node",
+          "rssGB": 1.14,
+          "cpuPct": 2
+        },
+        {
+          "name": "launchd",
+          "rssGB": 0.05,
+          "cpuPct": 0
+        }
+      ]
+    },
+    {
+      "name": "down",
+      "reachable": false,
+      "error": "exit status 255: connection timed out",
+      "asOf": 1800000000000
+    }
+  ]
+}

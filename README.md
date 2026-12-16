@@ -37,11 +37,46 @@ Sessions tab. `config.json` sets the machines, thresholds and the command a sess
   <img alt="One poll: the snapshot goes to the poller, which updates the title and popover; this Mac's sensors feed the app live and telemetry.db" src="docs/poll-flow-light.png">
 </picture>
 
+## See your other Macs
+
+`tools/snapshot` is a small Go program (standard library only) that builds the snapshot for you. Run it on one Mac. It
+runs one read-only shell batch on each Mac in your list (here, or over ssh), merges Codex usage, and serves the result
+for every menu bar app to poll.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/snapshot-flow-dark.png">
+  <img alt="One Mac runs tools/snapshot, which runs a read-only batch over ssh on your other Macs and serves the JSON at /command-center; the menu bar app on each Mac polls it" src="docs/snapshot-flow-light.png">
+</picture>
+
+1. **ssh keys.** From the Mac that runs snapshot, `ssh <alias> true` must work with no password prompt (a host alias in
+   `~/.ssh/config`, key login). The program uses `BatchMode`, so a missing key shows as an error on that machine, never a hang.
+2. **Write `snapshot.json`.** Copy [docs/snapshot-config.example.json](docs/snapshot-config.example.json). One entry per
+   Mac: `id` (matches `machines[].id` in the app's `config.json`), `label`, and `ssh` (`""` for the Mac that runs
+   snapshot, else the alias). Other keys: `listen` (default `127.0.0.1:8777`), `refreshSeconds` (30), `timeoutSeconds`
+   per machine (25), `token`, `usageFile`, `codexDir`.
+3. **Run it and point the app at it.** `go run ./tools/snapshot -config snapshot.json`, then set `"source":
+   "http://127.0.0.1:8777/command-center"` in the app's config (the app does not send a token yet, so keep the default loopback address and run snapshot on the Mac whose
+   app reads it, or reach it through an ssh tunnel; set `token` only if you serve other clients on a LAN or tailnet, where
+   they send `Authorization: Bearer ...`). To keep it running, wrap it in a LaunchAgent (`go build -o snapshot ./tools/snapshot`, then a plist that
+   runs `snapshot -config /path/snapshot.json` with `RunAtLoad` and `KeepAlive`). With `-out file.json` it writes the
+   file every `refreshSeconds` (atomically) instead of serving, and `-once` writes once; use `file:///path/file.json` as the source.
+
+What it reads on each Mac: `uptime`, `top`, `vm_stat`, `memory_pressure`, `sysctl`, `df` and `ps`. That gives CPU, RAM,
+swap, disk, uptime, load and the top programs. A Mac that does not answer is shown as off with the reason, never as zeros.
+Codex usage comes from the newest rollout files under `~/.codex/sessions` of the Mac that runs snapshot. Claude Code
+usage has no public API, so `usageFile` names a JSON file your own tool writes (`fiveHour`, `weekly`, `asOf`,
+`history`, same shapes as [docs/SNAPSHOT.md](docs/SNAPSHOT.md)); snapshot merges it into `claude`. A source that is absent
+leaves its section out. Sessions, deploys and models are not collected; add them in your own fork if you want them.
+
+Security: the batch only reads (no sudo, no writes, nothing installed on the other Macs). The server binds `127.0.0.1`
+by default and refuses to start on any other address without a `token`, because the snapshot lists each Mac's running
+programs.
+
 ## Prerequisites
 
 - macOS 14 or later.
 - Xcode Command Line Tools (`xcode-select --install`): `build.sh` calls `swiftc`. No Xcode project is needed.
-- Go 1.22 or later, only for the demo server (`tools/demo`).
+- Go 1.22 or later, only for `tools/demo` and `tools/snapshot`.
 
 ## Try it in a minute
 
@@ -106,9 +141,9 @@ state only: orange for warn, red for bad.
 
 ## Develop
 
-- Tests: `Tests/run.sh` (fan rule, die-mean filter, 90-day prune, config defaults, snapshot decoding, session command).
+- Tests: `Tests/run.sh` (fan rule, die-mean filter, 90-day prune, config defaults, snapshot decoding incl. tools/snapshot output, session command).
 - Before publishing a copy: `docs/PUBLISH-CHECK.sh` fails if a private string appears in a published file.
-- `tools/mkicon` regenerates the app icon; `tools/demo` is the demo server.
+- `tools/mkicon` regenerates the app icon; `tools/demo` is the demo server; `tools/snapshot` builds a real snapshot (`go test ./tools/snapshot`).
 
 ## License
 

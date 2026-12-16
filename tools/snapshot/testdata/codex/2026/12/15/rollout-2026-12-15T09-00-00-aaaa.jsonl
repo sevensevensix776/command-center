@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-15T09:00:00Z","payload":{"type":"token_count","rate_limits":{"primary":{"used_percent":9,"window_minutes":300,"resets_at":1800000000},"secondary":{"used_percent":18,"window_minutes":10080,"resets_at":1800300000}}}}
+{"timestamp":"2026-12-15T09:05:00Z","payload":{"type":"message"}}
+{"timestamp":"2026-12-15T09:10:00Z","payload":{"type":"token_count","rate_limits":{"primary":{"used_percent":14,"window_minutes":300,"resets_at":1800012600},"secondary":{"used_percent":22,"window_minutes":10080,"resets_at":1800345600}}}}
