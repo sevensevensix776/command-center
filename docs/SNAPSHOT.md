@@ -57,6 +57,7 @@ To try the app against it with live-looking times: `go run ./tools/demo`, then l
 | `diskFreeGB` | GB | Startup disk free. |
 | `uptimeS` | seconds | Time since boot. |
 | `load` | 3 numbers | Load average over 1, 5 and 15 minutes. |
+| `cores` | count | Logical CPU cores (`sysctl -n hw.ncpu`). The app shows load against it and colours the row by 15-minute load per core. |
 | `top`, `topCpu` | array | Biggest programs by RAM and by CPU: `{ "name", "rssGB" (GB), "cpuPct", "raw"? }`. `raw` is the unmerged process names, shown on hover. |
 | `asOf` | ms | When this machine was sampled. |
 | `error` | string | Why the machine is unreachable. |
@@ -115,7 +116,7 @@ each machine, or on one machine that can ssh to the others.
 
 | Field | Could come from |
 |---|---|
-| `machines[].cpuPct`, `load` | `top -l 2 -n 0` or `iostat`; `sysctl -n vm.loadavg` |
+| `machines[].cpuPct`, `load` | `top -l 2 -n 0` or `iostat`; `sysctl -n vm.loadavg`; `cores`: `sysctl -n hw.ncpu` |
 | `machines[].memUsedPct`, `memFreePct` | `memory_pressure` (free percentage) or `vm_stat` |
 | `machines[].swapGB` | `sysctl vm.swapusage` |
 | `machines[].diskUsedPct`, `diskFreeGB` | `df -k /` |

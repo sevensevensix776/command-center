@@ -9,7 +9,7 @@ echo '@@uptime'; uptime
 echo '@@top'; top -l 2 -n 0 -s 1 2>/dev/null | grep -E '^(CPU usage|PhysMem)'
 echo '@@vm_stat'; vm_stat
 echo '@@memory_pressure'; memory_pressure 2>/dev/null | grep 'free percentage'
-echo '@@swap'; sysctl vm.swapusage hw.memsize
+echo '@@swap'; sysctl vm.swapusage hw.memsize hw.ncpu
 echo '@@df'; df -k /
 echo '@@ps'; ps -axo rss=,pcpu=,comm=
 echo '@@end'

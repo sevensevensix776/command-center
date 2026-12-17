@@ -76,6 +76,12 @@ func levelForSSD(_ v: Double?) -> Level { levelHigh("ssd", v) }
 func levelForSwap(_ v: Double?) -> Level { levelHigh("swap", v) }
 func levelForTemp(_ v: Double?) -> Level { levelHigh("temp", v) }
 func levelForUsage(_ v: Double?) -> Level { levelHigh("usage", v) }
+// Load is judged per core, on the 15-minute average: under 0.7 is healthy, up to 1.0 is busy, over 1.0 is queueing.
+func levelForLoad(load15: Double?, cores: Int?) -> Level {
+    guard let l = load15, let c = cores, c > 0 else { return .unknown }
+    let per = l / Double(c)
+    return per > 1.0 ? .bad : per >= 0.7 ? .warn : .ok
+}
 
 // The machines the UI knows: the config's ordered list, else whatever the snapshot holds, in its order.
 enum Fleet {

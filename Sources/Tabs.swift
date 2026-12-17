@@ -232,7 +232,7 @@ struct MacTab: View {
             Ring(pct: local.cpu, level: levelForCPU(local.cpu), label: "CPU", value: pct0(local.cpu), size: 62)
             Spark(points: local.cpuHistory, ceiling: 100, empty: "sampling").frame(maxWidth: .infinity)
         }
-        details(load: local.load, uptime: local.uptimeS, ram: local.ram, swap: local.swapUsedGB, ssd: local.ssd, ssdFree: local.ssdFreeGB, net: true)
+        details(load: local.load, cores: ProcessInfo.processInfo.activeProcessorCount, uptime: local.uptimeS, ram: local.ram, swap: local.swapUsedGB, ssd: local.ssd, ssdFree: local.ssdFreeGB, net: true)
         thermalBlock
         if showsModels { ModelsBlock(m: store.snapshot?.models) }
         // The snapshot names node, bun and python by the tool they run (it reads command lines); the app reads only
@@ -274,7 +274,7 @@ struct MacTab: View {
                     Ring(pct: m.cpuPct, level: levelForCPU(m.cpuPct), label: "CPU", value: pct0(m.cpuPct), size: 62)
                     Spark(points: store.machineHist[name] ?? [], ceiling: 100, empty: "10-min samples; collecting").frame(maxWidth: .infinity)
                 }
-                details(load: m.load ?? [], uptime: m.uptimeS.map { Double($0) }, ram: m.usedPct, swap: m.swapGB,
+                details(load: m.load ?? [], cores: m.cores, uptime: m.uptimeS.map { Double($0) }, ram: m.usedPct, swap: m.swapGB,
                         ssd: m.diskUsedPct, ssdFree: m.diskFreeGB, net: false)
                 if let t = m.tempC { Row(level: levelForTemp(t), label: "CPU temperature", value: String(format: "%.0f °F", fahrenheit(t))) }
                 if showsModels { ModelsBlock(m: store.snapshot?.models) }
@@ -286,8 +286,9 @@ struct MacTab: View {
         }
     }
 
-    @ViewBuilder func details(load: [Double], uptime: Double?, ram: Double?, swap: Double?, ssd: Double?, ssdFree: Double?, net: Bool) -> some View {
-        Row(level: .unknown, label: "Load average", value: load.count == 3 ? String(format: "%.2f  %.2f  %.2f", load[0], load[1], load[2]) : "--")
+    @ViewBuilder func details(load: [Double], cores: Int?, uptime: Double?, ram: Double?, swap: Double?, ssd: Double?, ssdFree: Double?, net: Bool) -> some View {
+        Row(level: load.count == 3 ? levelForLoad(load15: load[2], cores: cores) : .unknown, label: "Load average",
+            value: load.count == 3 ? String(format: "%.2f  %.2f  %.2f", load[0], load[1], load[2]) + (cores.map { "  /  \($0) cores" } ?? "") : "--")
         Row(level: .unknown, label: "Uptime", value: uptime.map { uptimeText($0) } ?? "--")
         Row(level: levelForRAM(ram), label: "RAM used", value: pct0(ram))
         Row(level: levelForSwap(swap), label: "Swap", value: swap.map { String(format: "%.1f GB", $0) } ?? "--")

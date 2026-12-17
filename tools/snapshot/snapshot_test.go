@@ -48,6 +48,9 @@ func TestParseBatch(t *testing.T) {
 	if m.UptimeS == nil || *m.UptimeS != 13*86400+14*3600+30*60 {
 		t.Errorf("uptimeS = %v", m.UptimeS)
 	}
+	if m.Cores == nil || *m.Cores != 8 {
+		t.Errorf("cores = %v, want 8", m.Cores)
+	}
 	if len(m.Load) != 3 || m.Load[0] != 1.2 || m.Load[2] != 1.4 {
 		t.Errorf("load = %v", m.Load)
 	}

@@ -21,6 +21,7 @@ System-wide memory free percentage: 38%
 @@swap
 vm.swapusage: total = 4096.00M  used = 1228.80M  free = 2867.20M  (encrypted)
 hw.memsize: 34359738368
+hw.ncpu: 8
 @@df
 Filesystem     1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
 /dev/disk3s1s1   500000000   9000000 325000000     3%  400000 3250000000    0%   /

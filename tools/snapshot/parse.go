@@ -23,6 +23,7 @@ type Machine struct {
 	DiskFreeGB  *float64  `json:"diskFreeGB,omitempty"`
 	UptimeS     *int64    `json:"uptimeS,omitempty"`
 	Load        []float64 `json:"load,omitempty"`
+	Cores       *int      `json:"cores,omitempty"`
 	Top         []TopProc `json:"top,omitempty"`
 	TopCPU      []TopProc `json:"topCpu,omitempty"`
 }
@@ -43,6 +44,7 @@ var (
 	pressRE   = regexp.MustCompile(`free percentage:\s*(\d+)%`)
 	swapRE    = regexp.MustCompile(`used = ([\d.]+)M`)
 	memsizeRE = regexp.MustCompile(`hw\.memsize:\s*(\d+)`)
+	ncpuRE    = regexp.MustCompile(`hw\.ncpu:\s*(\d+)`)
 	upRE      = regexp.MustCompile(`\bup\s+(.*?),\s+\d+\s+users?`)
 )
 
@@ -122,6 +124,11 @@ func parseBatch(name string, atMS int64, out string) Machine {
 		}
 	}
 	totalMB := 0.0
+	if mm := ncpuRE.FindStringSubmatch(sec["swap"]); mm != nil {
+		if n, err := strconv.Atoi(mm[1]); err == nil && n > 0 {
+			m.Cores = &n
+		}
+	}
 	if mm := memsizeRE.FindStringSubmatch(sec["swap"]); mm != nil {
 		if v, ok := num(mm[1]); ok {
 			totalMB = v / 1048576

@@ -19,7 +19,7 @@ struct Machine: Codable, Identifiable {
     var name: String
     var memFreePct: Double?; var swapGB: Double?; var diskFreeGB: Double?; var cpuPct: Double?
     var memUsedPct: Double?; var diskUsedPct: Double?; var uptimeS: Int64?
-    var load: [Double]?; var topCpu: [TopProc]?
+    var load: [Double]?; var cores: Int?; var topCpu: [TopProc]?
     var tempC: Double?
     var top: [TopProc]?; var asOf: Int64?; var reachable: Bool; var error: String?
     var id: String { name }
