@@ -121,7 +121,7 @@ struct AgentBlock: View {
             if bars.isEmpty {
                 Text(n.quotaError.map { "\(name) limits: \($0)" } ?? "\(name) limits: not read yet").font(.system(size: 11)).foregroundColor(.secondary)
             }
-            if bars.isEmpty, let t5 = n.tokens5h, let t7 = n.tokens7d {
+            if let t5 = n.tokens5h, let t7 = n.tokens7d {
                 Text("5h: \(tokText(t5)) tok · 7d: \(tokText(t7)) tok" + asOf).font(.system(size: 10)).foregroundColor(.secondary)
                 if let h = n.lastLimitHit {
                     Text("limit last hit at 5h \(tokText(h.tokens5h)) · 7d \(tokText(h.tokens7d))").font(.system(size: 10)).foregroundColor(.secondary)

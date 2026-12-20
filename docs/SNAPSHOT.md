@@ -102,6 +102,13 @@ lists them; without it the config's `modelsMachine` decides, else this Mac. The 
 Prompts and quota for one more coding agent. `promptsToday`, `lastActiveMs` (ms), `rateLimited` (bool), `asOf`, `error`,
 and `quota`: array of `{ "group", "window" ("weekly"), "remainingPct" (0-100), "resetsAt" (ms) }`, plus `quotaError`.
 Shown as a usage bar of percent used (100 minus `remainingPct`). The label is `labels.agent` in the config.
+A plan whose limits are not published (for example a team seat an administrator manages) sends no `quota`; put the
+reason in `quotaError` and the app shows it as text.
+
+Optional burn, shown under the bars on every plan when present: `tokens5h`, `tokens7d` (input + cache + output tokens in
+the last 5 hours and 7 days), `turns5h`, `turns7d` (model calls), `ledgerAsOf` (ms, newest call counted) and
+`ledgerError`. `lastLimitHit`: `{ "at": ms, "tokens5h", "tokens7d" }`, the burn when the agent last reported a rate
+limit, so you learn the real ceiling of a plan with no published limits.
 
 ## `nameRules[]`
 
@@ -124,6 +131,7 @@ each machine, or on one machine that can ssh to the others.
 | `machines[].top`, `topCpu` | `ps -axo rss,pcpu,comm`, sorted and cut to 5 |
 | `claude.fiveHour`, `weekly`, `history` | Your own usage reader; Claude Code keeps local session logs under `~/.claude`. Plan limits and reset times are not in a public API, so keep your own tally. |
 | `claude.codex` | The same idea for Codex logs under `~/.codex` |
+| `agent.tokens5h`, `tokens7d`, `lastLimitHit` | The agent's own logs: count tokens per call by time; record the totals when it logs a rate limit |
 | `sessions[]` | `tmux ls`, your terminal's session list, or a file your tools write |
 | `deploys.items[]` | Your CI or deploy tool's list of runs (`gh run list --json` for GitHub Actions) |
 | `models.items[]` | The local model server's "loaded models" call (for example Ollama `GET /api/ps`) |
