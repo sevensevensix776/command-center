@@ -50,11 +50,13 @@ struct Session: Decodable, Identifiable {
     }
 }
 struct NameRule: Codable { var match: String; var name: String }
+struct AgentLimitHit: Codable { var at: Int64; var tokens5h: Int64; var tokens7d: Int64 }
 struct AgentQuota: Codable { var group: String; var window: String; var remainingPct: Double; var resetsAt: Int64 }
 // An optional extra coding agent: prompts today, last active, and quota windows. Its snapshot key is Config.agentKey.
 struct AgentUsage: Codable {
     var promptsToday: Int?; var lastActiveMs: Int64?; var rateLimited: Bool?; var asOf: Int64?; var error: String?
     var quota: [AgentQuota]?; var quotaError: String?
+    var tokens5h: Int64?; var tokens7d: Int64?; var turns5h: Int64?; var turns7d: Int64?; var ledgerAsOf: Int64?; var lastLimitHit: AgentLimitHit?
 }
 struct DeployItem: Codable, Identifiable {
     var service: String; var sha: String; var startedMs: Int64; var endedMs: Int64?; var state: String

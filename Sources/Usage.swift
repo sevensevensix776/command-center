@@ -121,12 +121,30 @@ struct AgentBlock: View {
             if bars.isEmpty {
                 Text(n.quotaError.map { "\(name) limits: \($0)" } ?? "\(name) limits: not read yet").font(.system(size: 11)).foregroundColor(.secondary)
             }
+            if bars.isEmpty, let t5 = n.tokens5h, let t7 = n.tokens7d {
+                Text("5h: \(tokText(t5)) tok · 7d: \(tokText(t7)) tok" + asOf).font(.system(size: 10)).foregroundColor(.secondary)
+                if let h = n.lastLimitHit {
+                    Text("limit last hit at 5h \(tokText(h.tokens5h)) · 7d \(tokText(h.tokens7d))").font(.system(size: 10)).foregroundColor(.secondary)
+                }
+            }
             HStack(spacing: 6) {
                 Text(activity).font(.system(size: 10)).foregroundColor(.secondary)
                 Spacer()
                 if n.rateLimited ?? false { Text("rate-limited").font(.system(size: 11, weight: .bold)).foregroundColor(color(.warn)) }
             }
         }
+    }
+    func tokText(_ v: Int64) -> String {
+        let d = Double(v)
+        if d >= 1e9 { return String(format: "%.1fB", d / 1e9) }
+        if d >= 1e6 { return String(format: "%.1fM", d / 1e6) }
+        if d >= 1e3 { return String(format: "%.0fK", d / 1e3) }
+        return "\(v)"
+    }
+    var asOf: String {
+        guard let ms = n.ledgerAsOf, ms > 0 else { return "" }
+        let f = DateFormatter(); f.dateFormat = "HH:mm"
+        return " (as of " + f.string(from: Date(timeIntervalSince1970: Double(ms) / 1000)) + ")"
     }
     // Weekly windows: Gemini always; any other group only when something is used.
     var bars: [AgentQuota] {
