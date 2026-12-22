@@ -160,13 +160,13 @@ func TestNoUsageSourceOmitsSection(t *testing.T) {
 }
 
 func TestCodexRollout(t *testing.T) {
-	c, err := readCodex("testdata/codex")
-	if err != nil || c.FiveHour == nil || c.Weekly == nil {
+	c, err := readCodexLimits("testdata/codex")
+	if err != nil || c.fiveHour == nil || c.weekly == nil || c.blocked != nil {
 		t.Fatalf("%v %+v", err, c)
 	}
 	// The LAST rate_limits event wins; resets_at is seconds, the snapshot wants ms.
-	if c.FiveHour.Pct != 14 || c.Weekly.Pct != 22 || c.Weekly.ResetsAt != 1800345600000 {
-		t.Errorf("%+v %+v", c.FiveHour, c.Weekly)
+	if c.fiveHour.Pct != 14 || c.weekly.Pct != 22 || c.weekly.ResetsAt != 1800345600000 {
+		t.Errorf("%+v %+v", c.fiveHour, c.weekly)
 	}
 }
 

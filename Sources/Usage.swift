@@ -15,17 +15,26 @@ func resetLine(_ ms: Int64?) -> String? {
     return "resets \(f.string(from: d)) · in \(inText)"
 }
 
+// "read 8h 2m ago" for a number over 30 minutes old, else nil.
+func oldReading(_ ms: Int64?) -> String? {
+    guard let ms = ms, ms > 0 else { return nil }
+    let age = Date().timeIntervalSince1970 - Double(ms) / 1000
+    return age > 1800 ? "read \(ageText(age)) ago" : nil
+}
+
 // A weekly usage row: label and percent, a thin bar with a tick at the elapsed share of the week (so 17% used at
 // 40% elapsed reads as on pace), and the reset time under it.
 struct UsageBar: View {
     let label: String
     let window: Window
+    var readAt: Int64? = nil  // when the number was read; shown once it is over 30 minutes old
     var body: some View {
         let elapsed: Double? = (window.resetsAt ?? 0) > 0
             ? min(max(1 - (Double(window.resetsAt!) / 1000 - Date().timeIntervalSince1970) / weekSeconds, 0), 1) : nil
         VStack(alignment: .leading, spacing: 3) {
             HStack {
                 Text(label).font(.system(size: 12))
+                if let a = oldReading(readAt) { Text(a).font(.system(size: 10)).foregroundColor(.secondary) }
                 Spacer()
                 Text(pctText(window.pct)).font(.system(size: 12, weight: .bold)).monospacedDigit()
             }

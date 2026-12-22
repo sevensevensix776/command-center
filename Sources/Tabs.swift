@@ -138,12 +138,16 @@ struct PopoverView: View {
             }
             if let d = s.deploys, !d.items.isEmpty { deploysBlock(d) }
             else if let e = s.deploys?.error { Text("Deploys: \(e)").font(.system(size: 10)).foregroundColor(.secondary) }
-            if !c.isEmpty || c.error != nil || c.codex != nil || c.codexError != nil || s.agent != nil {
+            if !c.isEmpty || c.error != nil || c.codex != nil || c.codexError != nil || c.codexBlocked != nil || s.agent != nil {
                 SectionHeader(text: "Usage", note: "| = even pace for today" + (ageNote(c.asOf).map { " · " + $0 } ?? ""))
             }
             if let e = c.error { Text("Claude usage: \(e)").font(.system(size: 11)).foregroundColor(.secondary) }
             else if let w = c.weekly { UsageBar(label: "Claude weekly", window: w) }
-            if let x = c.codex?.weekly { UsageBar(label: "Codex weekly", window: x).padding(.top, 4) }
+            if let b = c.codexBlocked {
+                if let w = b.weekly { UsageBar(label: "Codex weekly", window: w, readAt: b.asOf).padding(.top, 4) }
+                else { Text("Codex").font(.system(size: 12)).padding(.top, 4) }
+                Text(codexBlockedText(b)).font(.system(size: 11, weight: .bold)).foregroundColor(color(.warn))
+            } else if let x = c.codex?.weekly { UsageBar(label: "Codex weekly", window: x, readAt: c.codex?.asOf).padding(.top, 4) }
             else if let e = c.codexError { Text("Codex: \(e)").font(.system(size: 11)).foregroundColor(.secondary) }
             if let n = s.agent { AgentBlock(n: n).padding(.top, 4) }
             if c.history != nil || c.historyError != nil {

@@ -56,10 +56,12 @@ func buildSnapshot(ctx context.Context, cfg Config, run runner, now func() time.
 	if cfg.CodexDir != "off" && cfg.CodexDir != "" {
 		// A machine with no Codex install has no sessions dir: that is absence, not an error.
 		if _, err := os.Stat(cfg.CodexDir); err == nil {
-			if c, err := readCodex(cfg.CodexDir); err != nil {
+			if l, err := readCodexLimits(cfg.CodexDir); err != nil {
 				claude["codexError"] = err.Error()
+			} else if l.blocked != nil {
+				claude["codexBlocked"] = l.blocked
 			} else {
-				claude["codex"] = c
+				claude["codex"] = &Codex{l.fiveHour, l.weekly, l.at}
 			}
 		}
 	}

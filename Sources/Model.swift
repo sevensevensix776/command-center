@@ -3,10 +3,15 @@ import Foundation
 // The snapshot JSON the app reads (contract: docs/SNAPSHOT.md). Every section is optional and can carry its own
 // error; a section that is absent is hidden, never an error. Times are unix milliseconds.
 struct Window: Codable { var pct: Double; var resetsAt: Int64? }
-struct CodexUsage: Codable { var fiveHour: Window?; var weekly: Window? }
+struct CodexUsage: Codable { var fiveHour: Window?; var weekly: Window?; var asOf: Int64? }
+// Codex refuses runs: which limit, since when, and when it should work again (exact, or the latest it can be).
+struct CodexBlocked: Codable {
+    var reason: String; var since: Int64; var clearsBy: Int64; var exact: Bool?
+    var weekly: Window?; var asOf: Int64?
+}
 struct ClaudeSection: Codable {
     var fiveHour: Window?; var weekly: Window?; var codex: CodexUsage?
-    var asOf: Int64?; var error: String?; var codexError: String?
+    var asOf: Int64?; var error: String?; var codexError: String?; var codexBlocked: CodexBlocked?
     var history: [HistPoint]?; var historyError: String?
     var isEmpty: Bool { fiveHour == nil && weekly == nil }
 }

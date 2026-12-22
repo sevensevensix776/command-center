@@ -36,6 +36,14 @@ if let db = TelemetryDB(path: path) {
     check(db.insert(TelemetryRow(ts: minuteKey(now), cpu: 9, ram: 2, tempC: 42, fanRPM: nil, load1: 2, fanOn: nil)) && db.count() == 2, "same minute replaces, never duplicates")
 } else { check(false, "open db") }
 
+// A blocked Codex says when it works again; after that time it must not still read as blocked.
+let noon = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: now)!
+func ms(_ hours: Double) -> Int64 { Int64((noon.timeIntervalSince1970 + hours * 3600) * 1000) }
+let late = CodexBlocked(reason: "5-hour limit", since: ms(0), clearsBy: ms(5), exact: false)
+check(codexBlockedText(late, now: noon) == "Blocked: 5-hour limit. Works again by 5:00 PM", "an estimate says 'by'")
+check(codexBlockedText(CodexBlocked(reason: "5-hour limit", since: ms(0), clearsBy: ms(5), exact: true), now: noon).hasSuffix("at 5:00 PM"), "a known reset says 'at'")
+check(!codexBlockedText(late, now: noon.addingTimeInterval(6 * 3600)).contains("Blocked"), "past the reset it no longer says blocked")
+
 // The snapshot contract: docs/snapshot.example.json decodes, with every section the example documents.
 let exampleData = FileManager.default.contents(atPath: "docs/snapshot.example.json") ?? Data()
 do {

@@ -28,6 +28,14 @@ enum Actions {
         try? p.run()
     }
 }
+// "Blocked: 5-hour limit. Works again by 9:47 PM". After that time nothing has proved it works, so it says "should".
+func codexBlockedText(_ b: CodexBlocked, now: Date = Date()) -> String {
+    let f = DateFormatter(); f.dateFormat = "h:mm a"
+    let clears = Date(timeIntervalSince1970: Double(b.clearsBy) / 1000)
+    if clears <= now { return "Hit the \(b.reason). Should work again; not used since." }
+    if clears.timeIntervalSince(now) > 20 * 3600 { f.dateFormat = "EEE h:mm a" }
+    return "Blocked: \(b.reason). Works again \(b.exact ?? false ? "at" : "by") \(f.string(from: clears))"
+}
 func ageText(_ seconds: Double) -> String {
     let s = Int(max(0, seconds))
     if s < 90 { return "\(s)s" }

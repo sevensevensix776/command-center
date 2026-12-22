@@ -37,7 +37,8 @@ To try the app against it with live-looking times: `go run ./tools/demo`, then l
 | Field | Type | Meaning |
 |---|---|---|
 | `fiveHour`, `weekly` | window | Usage windows: `{ "pct": 0-100, "resetsAt": ms }`. `resetsAt` may be absent or 0. |
-| `codex` | object | `{ fiveHour?, weekly? }`, same window shape. |
+| `codex` | object | `{ fiveHour?, weekly?, asOf? }`, same window shape. `asOf` (ms) is when Codex reported it; the app shows the age once it is over 30 minutes. |
+| `codexBlocked` | object | Set instead of `codex` while Codex refuses runs: `{ reason, since, clearsBy, exact, weekly?, asOf? }`. Codex says "out of credits" even when only the 5-hour window is used up, so `reason` is `5-hour limit` or `weekly limit`. `clearsBy` (ms) is the reset, or with `exact: false` the latest it can be. |
 | `asOf` | ms | When the usage was read. |
 | `error`, `codexError` | string | A read failure for Claude only, or for Codex only. |
 | `history` | array | Weekly percent over the last 7 days, one `{ "t": ms, "pct": 0-100 }` point per change. Drives the chart. |
